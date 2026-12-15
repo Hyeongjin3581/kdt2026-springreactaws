@@ -26,7 +26,8 @@ public class RestTestController {
     }
 
     // 3. REDIS( 캐싱 ) REST
-    public List<String> test3(  String content ){
+    @PostMapping("/redis") // [POST] http://3.35.13.60/api/redis?content=클라우드테스트
+    public List<String> test2(  String content ){
         ListOperations<String, String> listOps = stringRedisTemplate.opsForList();
         listOps.rightPush("contents", content);
         return listOps.range("contents", 0, -1);
