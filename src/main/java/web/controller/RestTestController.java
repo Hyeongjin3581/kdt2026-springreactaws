@@ -16,14 +16,14 @@ public class RestTestController {
 
     // http://3.35.13.60/test/rest
     // 1. 일반 REST
-    @GetMapping("/rest") // [GET] http://localhost:8080/test/rest
+    @GetMapping // [GET] http://localhost:8080/test
     public String test1(){
         return "Hello Rest";
     }
 
     //
     // 2. DB ( RDS ) REST
-    @PostMapping("/rds") // [POST] http://3.35.13.60/test/rds?content=클라우드테스트
+    @PostMapping // [POST] http://3.35.13.60/test?content=클라우드테스트
     public List<TestEntity> test2(@RequestParam String content){
         return restTestService.test2( content );
     }
