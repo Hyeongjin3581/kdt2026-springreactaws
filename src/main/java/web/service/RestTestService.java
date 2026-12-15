@@ -16,9 +16,8 @@ public class RestTestService {
 
     private final TestEntityRepository testEntityRepository;
 
-
-    // 2. DB ( RDS ) REST
-    public List<TestEntity> test2( String content){
+    // 1. DB ( RDS ) REST
+    public List<TestEntity> test1( String content){
         testEntityRepository.save( TestEntity.builder().content( content ).build() );
         return testEntityRepository.findAll();
     }
